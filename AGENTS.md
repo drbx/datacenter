@@ -7,6 +7,7 @@ When the user shares information that looks durable or useful beyond the current
 ## Memory Rules
 
 - Store stable facts, preferences, recurring goals, project context, decisions, principles, and important people/relationships.
+- Capture raw work or life ideas in `memory/inbox.md`, summarize useful ideas into `memory/ideas.md`, and move them into the relevant topic file when they become projects, decisions, or stable preferences.
 - Do not store sensitive secrets such as passwords, API keys, private tokens, bank details, or one-time verification codes.
 - If a fact is uncertain, mark it as `Unconfirmed`.
 - If a fact may become outdated, include a date.
@@ -24,6 +25,7 @@ When the user shares information that looks durable or useful beyond the current
 - `memory/decisions.md`: important decisions and rationale.
 - `memory/people.md`: people, teams, relationships, and relevant context.
 - `memory/glossary.md`: terms, concepts, names, and shorthand.
+- `memory/ideas.md`: summarized work and life ideas that have not yet become formal projects or decisions.
 - `memory/inbox.md`: raw or temporary notes waiting to be organized.
 - `memory/changelog.md`: dated record of memory updates.
 
