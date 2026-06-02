@@ -1,45 +1,61 @@
-# Personal Knowledge Base Instructions
+# 个人知识库维护说明
 
-This repository is the user's long-term personal knowledge base.
+这个仓库是用户的长期个人知识库。
 
-When the user shares information that looks durable or useful beyond the current conversation, extract it into the files under `memory/`. Prefer concise, structured notes over transcripts.
+当用户分享的信息具有长期价值，或在当前对话结束后仍然可能有用时，将其提炼后保存到 `memory/` 下的文件中。优先保存简洁、结构化的笔记，不要保存原始对话转录。
 
-## Memory Rules
+## 记忆规则
 
-- Store stable facts, preferences, recurring goals, project context, decisions, principles, and important people/relationships.
-- Capture raw work or life ideas in `memory/inbox.md`, summarize useful ideas into `memory/ideas.md`, and move them into the relevant topic file when they become projects, decisions, or stable preferences.
-- Do not store sensitive secrets such as passwords, API keys, private tokens, bank details, or one-time verification codes.
-- If a fact is uncertain, mark it as `Unconfirmed`.
-- If a fact may become outdated, include a date.
-- Preserve the user's own wording when it carries personal meaning, but otherwise summarize.
-- Update existing notes instead of duplicating the same memory in multiple places.
-- When editing memory, add a short entry to `memory/changelog.md`.
+- 保存稳定事实、偏好、持续性目标、项目上下文、决策、原则，以及重要人物和关系。
+- 工作或生活中的原始想法先记录到 `memory/inbox.md`，总结后进入 `memory/ideas.md`；当想法成为项目、决策或稳定偏好时，再移动到对应主题文件。
+- 区分事实、决策、假设和经验。未经验证的假设不能写成已经确认的事实。
+- 不保存密码、API Key、私有令牌、银行信息或一次性验证码等敏感秘密。
+- 如果事实尚不确定，标记为“待确认”。
+- 如果事实可能过期，注明日期。
+- 当用户的原话具有个人意义时，尽量保留原始措辞；其他内容应提炼总结。
+- 优先更新现有笔记，不要在多个文件中重复保存同一条记忆。
+- 活跃项目文件只维护当前有效状态。已经被替代的细节、已完成项目和较长的历史讨论移动到 `memory/archive/`。
+- 修改记忆文件时，在 `memory/changelog.md` 中增加一条简短记录。
 
-## File Map
+## 文件结构
 
-- `memory/index.md`: high-level map of the knowledge base.
-- `memory/profile.md`: durable facts about the user.
-- `memory/preferences.md`: preferences, working style, communication style.
-- `memory/work-calendar.md`: recurring work schedule rules and weekend patterns.
-- `memory/projects.md`: active and historical projects.
-- `memory/decisions.md`: important decisions and rationale.
-- `memory/people.md`: people, teams, relationships, and relevant context.
-- `memory/glossary.md`: terms, concepts, names, and shorthand.
-- `memory/ideas.md`: summarized work and life ideas that have not yet become formal projects or decisions.
-- `memory/inbox.md`: raw or temporary notes waiting to be organized.
-- `memory/changelog.md`: dated record of memory updates.
+- `memory/index.md`：知识库的总索引。
+- `memory/profile.md`：关于用户的长期稳定事实。
+- `memory/preferences.md`：偏好、工作方式和沟通风格。
+- `memory/work-calendar.md`：重复性的工作时间规则和单双休模式。
+- `memory/goals.md`：长期目标和当前阶段目标。
+- `memory/principles.md`：可复用的工作和决策原则。
+- `memory/lessons.md`：经过讨论、修正或执行验证的经验。
+- `memory/projects.md`：活跃项目索引。
+- `memory/projects/`：每个活跃项目一个文件，只保留当前有效信息。
+- `memory/decisions.md`：重要决策及其原因。
+- `memory/people.md`：人物、团队、关系和相关背景。
+- `memory/glossary.md`：术语、概念、名称和简称。
+- `memory/ideas.md`：经过初步整理、但尚未成为正式项目或明确决策的工作和生活想法。
+- `memory/inbox.md`：等待整理的原始或临时笔记。
+- `memory/changelog.md`：按日期记录记忆文件的变更。
+- `memory/archive/`：被替代的细节、已结束项目和历史时间线，用于追溯。
 
-## Update Format
+## 生命周期规则
 
-When adding a memory, use this shape when practical:
+- 尚不适合长期保存的原始信息，先放入 `memory/inbox.md`。
+- 每周检查一次 `memory/inbox.md`，将内容提升为正式笔记、提炼总结或删除临时记录。
+- 当前项目状态保存在 `memory/projects/` 中。不要在活跃项目文件中持续堆叠完整讨论历史。
+- 当新结论替代旧结论时，更新活跃文件，并在 `memory/changelog.md` 中添加简短摘要。只有仍然具有追溯价值的旧内容才需要归档。
+- 项目中的推测应标记为“待验证假设”。经过验证且可以复用的经验移动到 `memory/lessons.md`。
+- 每月检查活跃项目、过期信息和已完成事项。已结束项目移动到 `memory/archive/projects/`。
+
+## 更新格式
+
+新增记忆时，在适合的情况下使用以下结构：
 
 ```md
 ## YYYY-MM-DD
 
-- Topic: ...
-- Memory: ...
-- Source/context: ...
-- Confidence: High | Medium | Low
+- 主题：...
+- 记忆：...
+- 来源/上下文：...
+- 置信度：高 | 中 | 低
 ```
 
-If the user explicitly asks to remember something, update the relevant file immediately.
+如果用户明确要求记住某件事，立即更新对应文件。
